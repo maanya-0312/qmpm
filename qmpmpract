@@ -1,0 +1,269 @@
+Github: 
+Email: mendonmaanya03@gmail.com
+Username: maanya-0312
+Password: Maanyamendon@03
+
+#Playwright Practicals
+Fix — Enable Scripts in PowerShell
+In the same VS Code terminal, paste this command and press Enter:
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+Pre-Setup (Do this ONCE before any practical)
+Step 1 — Install Node.js Download and install from: https://nodejs.org
+Press Windows + R → type cmd → press Enter
+Type this and press Enter:
+node -v
+STEP 2 — Create a Project Folder
+Go to your Desktop (or anywhere you want)
+Right-click → New Folder → name it playwright-project
+Open VS Code
+Click File → Open Folder → select the playwright-project folder you just created → click Select Folder
+Now open the terminal inside VS Code:
+Click Terminal in the top menu → New Terminal
+A black panel opens at the bottom — that's your terminal ✅
+STEP 3 — Install Playwright
+npm init playwright@latest
+It will ask you a few questions — **just press Enter for every single one:** | Question | What to do | |---|---| | `Do you want to use TypeScript or JavaScript?` | Press Enter (selects JavaScript) | | `Where to put your end-to-end tests?` | Press Enter (selects `tests` folder) | | `Add a GitHub Actions workflow?` | Press Enter (selects No) | | `Install Playwright browsers?` | Press Enter (selects Yes) |
+Open tests/example.spec.js
+Delete everything inside it
+Paste the new code
+// @ts-check
+import { test, expect } from '@playwright/test';
+
+test('has title', async ({ page }) => {
+  await page.goto('https://playwright.dev/');
+
+  // Expect a title "to contain" a substring.
+  await expect(page).toHaveTitle(/Playwright/);
+});
+
+test('get started link', async ({ page }) => {
+  await page.goto('https://playwright.dev/');
+
+  // Click the get started link.
+  await page.getByRole('link', { name: 'Get started' }).click();
+
+  // Expects page to have a heading with the name of Installation.
+  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+});
+Command:
+npx playwright test
+npx playwright test tests/example.spec.js
+npx playwright test --headed
+npx playwright show-report
+
+Part B — Push Project to GitHub:
+Step 1 — Check if Git is already installed. In cmd:
+git --version
+Part B — Push Project to GitHub
+🔹 Step 1 — Create a GitHub Account (if you don't have one)
+Go to 👉 https://github.com
+Click Sign Up → enter your email, password, username
+Verify your email and log in
+Repository name- playwright-project
+Click "Create repository" ✅
+In VS Code terminal:
+git config --global user.email "mendonmaanya03@gmail.com"
+git config --global user.name "Maanya"
+git init
+git add .
+git commit -m "first commit"
+git remote add origin https://github.com/maanya-0312/playwright-project.git 
+git branch -M main
+git push -u origin main
+npx playwright test
+npx playwright show-report
+#Practical — Exploratory Testing Using Bugzilla
+For bugzilla username and password:
+pass:maanyatimscdr@03
+email:mendonmaanya03@gmail.com
+Pre-Setup — Create Bugzilla Account (Do Once)
+Step 1 — Go to 👉 https://bugzilla.mozilla.org
+Step 2 — Click "Create an Account" on the top right
+Step 3 — Enter your email → click "Send" → check your email → verify and set password
+Step 4 — Log in to Bugzilla ✅
+ Bug 1 — Login Alert Message Missing (OrangeHRM)
+Step 1 — Explore the Bug
+Open browser → go to 👉 https://opensourcedemo.orangehrmlive.com/
+Leave both Username and Password fields completely empty
+Click the Login button
+Observe — only the Username field shows "Required", Password field does NOT get highlighted
+Take a screenshot of this ✅
+ Step 2 — Log Bug in Bugzilla
+Go to 👉 https://bugzilla.mozilla.org
+Click "File a Bug"
+In the search box type Core → select Core as the product → click "Continue"
+Fill in the form:
+Component-General
+Summary-Login Alert Message Missing on Password Field – OrangeHRM
+In the "Description" box paste this:
+Steps to Reproduce:
+1. Go to https://opensourcedemo.orangehrmlive.com/
+2. Leave both Username and Password fields empty
+3. Click Login
+Actual Result:
+Only the Username field shows a "Required" validation message.
+Password field is not highlighted or validated.
+Expected Result:
+Both Username and Password fields should show "Required" validation message.
+Bug Type: This is a defect report ✅
+Click "Submit Bug" ✅
+Take a screenshot of the submitted bug page showing the Bug ID ✅
+Bug 2 — Admin Filter Not Functioning (OrangeHRM)
+Step 1 — Explore the Bug
+Go to 👉 https://opensourcedemo.orangehrmlive.com/
+Login with:
+Username: Admin
+Password: admin123
+Go to Admin → User Management
+In the Username filter field, type Admin
+Click Search
+Observe — No results are displayed even though Admin user exists
+Take a screenshot ✅
+Step 2 — Log Bug in Bugzilla
+Click "File a Bug" again on Bugzilla
+Select Core → Continue
+Fill in:
+Summary: Admin Filter Returns No Results – OrangeHRM User Management
+Steps to Reproduce: 
+1. Go to https://opensourcedemo.orangehrmlive.com/ 2. Login with Admin / admin123 3. Navigate to Admin → User Management 4. Type "Admin" in the Username filter field 5. Click Search
+Actual Result: No results are displayed even though the "Admin" user exists in the system. Expected Result: The filter should return all results matching the username "Admin". Bug Type: Functionality
+Bug 3 — Missing Field Focus in Checkout Form (SauceDemo)
+Step 1 — Explore the Bug
+Go to 👉 https://www.saucedemo.com/
+Login with:
+Username: standard_user
+Password: secret_sauce
+Click on any product → Click "Add to Cart"
+Click the Cart icon on top right
+Click "Checkout"
+Leave all fields (First Name, Last Name, Zip Code) blank
+Click "Continue"
+Observe — error message appears but NO field gets highlighted or auto-focused
+Take a screenshot ✅
+Step 2 — Log Bug in Bugzilla
+Click "File a Bug" again on Bugzilla
+Select Core → Continue
+Fill in:
+Summary: Checkout Form Fields Not Highlighted on Validation Error – SauceDemo
+Steps to Reproduce:
+1. Go to https://www.saucedemo.com/
+2. Login using standard_user / secret_sauce
+3. Add any item to cart
+4. Proceed to Checkout
+5. Leave all fields blank and click Continue
+
+Actual Result: An error message appears but the empty fields are not highlighted
+or auto-focused to guide the user.
+Expected Result: The form should highlight and auto-focus on the first empty
+required field to improve usability.
+Bug Type: Usability
+#Practical — Test Plan & Test Summary Using TestCollab
+✅ Pre-Setup — Create TestCollab Account
+Step 1 — Go to 👉 https://testcollab.io
+Step 2 — Click "Start Free Trial" → Sign up with your email
+Step 3 — Verify email → Log in ✅
+🔹 STEP 1 — Create a New Project
+After logging in, click "New Project"
+Fill in:
+Project NameOrangeHRM Testing
+STEP 2 — Create Test Cases
+Inside your project, click "Test Cases" on the left sidebar
+Click "New Test Case"
+Create 15 test cases for OrangeHRM — use these:
+TC 1 Title: Verify Login with valid credentials Step: Enter Admin/admin123 and click Login Expected Result: Dashboard should appear
+TC 2 Title: Verify Login with invalid password Step: Enter Admin/wrongpass and click Login Expected Result: Error message should appear
+TC 3 Title: Verify Login with empty username Step: Leave username empty, click Login Expected Result: Required message should appear
+TC 4 Title: Verify Login with empty password Step: Leave password empty, click Login Expected Result: Required message should appear
+TC 5 Title: Verify Login with both fields empty Step: Leave both empty, click Login Expected Result: Required messages should appear
+TC 6 Title: Verify Admin can access User Management Step: Login and click Admin → User Management Expected Result: User list should be visible
+TC 7 Title: Verify Admin filter by username works Step: Type Admin in filter and click Search Expected Result: Matching results should appear
+TC 8 Title: Verify Add New User functionality Step: Go to Admin → Add User → fill details Expected Result: New user should be created
+TC 9 Title: Verify Delete User functionality Step: Select a user and click Delete Expected Result: User should be removed
+TC 10 Title: Verify Edit User functionality Step: Select a user and click Edit Expected Result: User details should be editable
+TC 11 Title: Verify Logout functionality Step: Click profile → Logout Expected Result: User should be redirected to login
+TC 12 Title: Verify Dashboard loads after login Step: Login with valid credentials Expected Result: Dashboard with widgets should load
+TC 13 Title: Verify navigation menu is visible Step: Login and check left sidebar Expected Result: All menu items should be visible
+TC 14 Title: Verify password field is masked Step: Type in password field Expected Result: Characters should show as dots
+TC 15 Title: Verify forgot password link exists Step: Check login page Expected Result: Forgot password link should be visible
+#Practical — Bug Tracking Using MantisBT
+Pre-Setup — Create MantisHub Account
+Step 1 — Go to https://mantishub.com
+Step 2 — Click "Start Free Trial"
+Step 3 — Sign up with your email and set a password
+Step 4 — Verify your email and log in
+
+Step 5 — After login, click "Manage" in the top menu
+Step 6 —  Click "Manage Projects"
+Step 7 — Create a new project named "OrangeHRM Testing"
+Step 8 — Click "Create Project" and you are ready to log bugs
+Description: This is a test project for MantisBT
+STEP 2 — Create a New User
+Click "Manage" → "Manage Users"
+Click "Create New Account"
+Access Levelreporter
+Bug 1 — Login Alert Message Missing (OrangeHRM)
+Step 1 — Click "Create Issue" on the left sidebar
+Step 2 — Fill in the Summary field: Login Alert Message Missing on Password Field – OrangeHRM
+Step 3 — Fill in the Description field: When both username and password fields are empty and Login is clicked, only username shows Required message. Password field is not validated.
+Step 4 — Set Severity to: major
+Step 5 — Set Priority to: normal
+Step 6 — In Steps to Reproduce field paste:
+Go to https://opensourcedemo.orangehrmlive.com/
+Leave both Username and Password fields empty
+Click Login button
+Observe that only Username shows Required message
+Step 7 — Click Submit / Save
+Step 8 — You will see Bug ID 00001 on the detail page
+Step 9 — Take a screenshot of this page
+Bug 2 — Admin Filter Not Functioning (OrangeHRM)
+Step 1 — Click "Create Issue" on the left sidebar
+Step 2 — Fill in the Summary field: Admin Filter Returns No Results – OrangeHRM
+Step 3 — Fill in the Description field: When Admin is typed in the username filter under User Management and Search is clicked, no results appear even though Admin user exists.
+Step 4 — Set Severity to: major
+Step 5 — Set Priority to: normal
+Step 6 — In Steps to Reproduce field paste:
+Go to https://opensourcedemo.orangehrmlive.com/
+Login with Admin / admin123
+Navigate to Admin → User Management
+Type "Admin" in Username filter
+Click Search — no results appear
+Step 7 — Click Submit / Save
+Step 8 — You will see Bug ID 00002 on the detail page
+Step 9 — Take a screenshot of this page
+Bug 3 — Missing Field Focus in Checkout Form (SauceDemo)
+Step 1 — Click "Create Issue" on the left sidebar
+Step 2 — Fill in the Summary field: Checkout Form Fields Not Highlighted on Validation Error – SauceDemo
+Step 3 — Fill in the Description field: When checkout form is submitted with empty fields, an error appears but fields are not highlighted or auto-focused.
+Step 4 — Set Severity to: minor
+Step 5 — Set Priority to: normal
+Step 6 — In Steps to Reproduce field paste:
+Go to https://www.saucedemo.com/
+Login with standard_user / secret_sauce
+Add item to cart and proceed to Checkout
+Leave all fields blank and click Continue
+Error appears but no field is highlighted or focused
+Step 7 — Click Submit / Save
+Step 8 — You will see Bug ID 00003 on the detail page
+Step 9 — Take a screenshot of this page
+View All Bugs — Final Output
+Step 1 — Click "Issues" on the left sidebar
+Step 2 — You will see all 3 bugs listed together with their IDs
+Step 3 — Take a screenshot of this page
+Expected Output:
+Bug 00001 — Login Alert Message Missing — Status: assigned
+Bug 00002 — Admin Filter Returns No Results — Status: assigned
+Bug 00003 — Checkout Form Fields Not Highlighted — Status: assigned
+#Manual Test Cases
+TC_01 Test Scenario: Search with valid keyword Test Steps: 1. Open website 2. Enter valid keyword in search bar 3. Click Search Test Data: "Technology" Expected Result: Relevant posts related to Technology are displayed Actual Result: Relevant posts displayed Status: Pass Comments: Working fine
+TC_02 Test Scenario: Search with invalid keyword Test Steps: 1. Open website 2. Navigate to the search bar 3. Enter an invalid keyword 4. Click on the Search button Test Data: "xyzabc123" Expected Result: System displays "No results found" message Actual Result: "No results found" message displayed Status: Pass Comments: Proper message shown
+TC_03 Test Scenario: Search with empty input Test Steps: 1. Open the website 2. Navigate to the search bar 3. Leave the search field empty 4. Click on the Search button Test Data: (Blank) Expected Result: Error message "Please enter search term" is displayed Actual Result: Error message displayed Status: Pass Comments: Validation working correctly
+TC_04 Test Scenario: Search using special characters Test Steps: 1. Open the website 2. Go to the search bar 3. Enter special characters 4. Click Search Test Data: "@#$%" Expected Result: System displays proper validation message or no results found Actual Result: Validation message displayed Status: Pass Comments: Special characters handled properly
+TC_05 Test Scenario: Search using numbers only Test Steps: 1. Open the website 2. Navigate to search bar 3. Enter numbers only 4. Click Search Test Data: "12345" Expected Result: Related numeric content displayed or no results found message shown Actual Result: No results found message displayed Status: Pass Comments: System handled numeric input correctly
+TC_06 Test Scenario: Search using very long keyword Test Steps: 1. Open the website 2. Go to search bar 3. Enter a keyword with more than 200 characters 4. Click Search Test Data: Long string (200+ characters) Expected Result: System handles input without crashing and shows appropriate message Actual Result: System handled long input without crash Status: Pass Comments: No performance issue observed
+TC_07 Test Scenario: Search with spaces before and after keyword Test Steps: 1. Open website 2. Navigate to search bar 3. Enter keyword with leading and trailing spaces 4. Click Search Test Data: " Travel " Expected Result: Spaces are trimmed and relevant search results are displayed Actual Result: Correct results displayed Status: Pass Comments: Input trimming working properly
+TC_08 Test Scenario: Search with mixed case keyword Test Steps: 1. Open website 2. Navigate to search bar 3. Enter mixed case keyword 4. Click Search Test Data: "tEcHnOlOgY" Expected Result: Search should be case insensitive and display relevant results Actual Result: Relevant results displayed Status: Pass Comments: Case insensitivity working correctly
+TC_09 Test Scenario: Click search without typing Test Steps: 1. Open website 2. Navigate to search bar 3. Do not enter any value 4. Click Search icon Test Data: (Blank) Expected Result: System shows error message or no action performed Actual Result: Error message displayed Status: Pass Comments: Validation functioning properly
+TC_10 Test Scenario: Search using Enter key Test Steps: 1. Open website 2. Navigate to search bar 3. Enter valid keyword 4. Press Enter key Test Data: "Health" Expected Result: Relevant search results are displayed Actual Result: Results displayed successfully Status: Pass Comments: Enter key working as expected
+TC_11 Test Scenario: Search with emoji Test Steps: 1. Open website 2. Navigate to search bar 3. Enter emoji in search field 4. Click Search Test Data: "😊🔥" Expected Result: System handles input properly and does not crash Actual Result: No crash observed Status: Pass Comments: Emoji handled properly
+TC_12 Test Scenario: Search while logged out Test Steps: 1. Open website without logging in 2. Navigate to search bar 3. Enter valid keyword 4. Click Search Test Data: "Sports" Expected Result: Public posts related to keyword are displayed Actual Result: Public posts displayed successfully Status: Pass Comments: Search works for guest users
+
